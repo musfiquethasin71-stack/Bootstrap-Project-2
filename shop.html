@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="Simple, reliable camping gear for a calm first trip outdoors.">
+        <title>Shop | OpenAir Adventure</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+        <link href="styles.css" rel="stylesheet">
+    </head>
+    <body>
+        <!-- Shared header: brand, search, cart, and the menu. -->
+        <header class="site-header">
+            <a class="brand-lockup" href="index.html" aria-label="OpenAir Adventure home">
+                <img class="brand-image" src="openair-adventure-logo.png" alt="OpenAir Adventure logo: Slow down. Look up." width="2172" height="724">
+            </a>
+            <nav class="site-navbar glass-navbar" aria-label="Main navigation">
+                <div class="navbar-links" id="main-navigation">
+                    <span class="nav-active-pill" data-nav-pill aria-hidden="true"></span>
+                    <a class="nav-link" data-tab="home" href="index.html">
+                        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" />
+                        </svg>
+                        <span class="nav-label">Home</span>
+                    </a>
+                    <a class="nav-link" data-tab="shop" href="shop.html">
+                        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M4 8h16l-1 13H5L4 8Zm4 0a4 4 0 0 1 8 0M8 12v1m8-1v1" />
+                        </svg>
+                        <span class="nav-label">Shop</span>
+                    </a>
+                    <a class="nav-link" data-tab="forestry" href="index.html" data-scroll-target="forestry">
+                        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="m12 3 8 12h-5l4 6H5l4-6H4z" />
+                            <path d="M12 14v7" />
+                        </svg>
+                        <span class="nav-label">Forestry</span>
+                    </a>
+                    <a class="nav-link" data-tab="builder" 	href="index.html" data-scroll-target="trip-builder">
+                        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="m15.8 8.2-2.5 5.1-5.1 2.5 2.5-5.1z" />
+                        </svg>
+                        <span class="nav-label">Builder</span>
+                    </a>
+                    <a class="nav-link" data-tab="about" href="about.html">
+                        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M12 11v5m0-8h.01" />
+                        </svg>
+                        <span class="nav-label">About</span>
+                    </a>
+                    <a class="nav-link" data-tab="contact" 	href="about.html" data-scroll-target="contact">
+                        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="5" width="18" height="14" rx="2" />
+                            <path d="m4 7 8 6 8-6" />
+                        </svg>
+                        <span class="nav-label">Contact</span>
+                    </a>
+                </div>
+                <div class="nav-tools">
+                    <button class="nav-icon-button" id="navbar-search" type="button" aria-label="Search" aria-expanded="false">
+                        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="10.8" cy="10.8" r="6.8" />
+                            <path d="m16 16 5 5" />
+                        </svg>
+                    </button>
+                    <button class="nav-icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Enable dark mode" title="Enable dark mode" aria-pressed="false">
+                        <svg class="nav-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z" />
+                        </svg>
+                        <svg class="nav-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4" />
+                            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+                        </svg>
+                    </button>
+                    <span class="nav-divider" aria-hidden="true"></span>
+
+                    <button class="nav-icon-button cart-icon-button" type="button" data-cart-open aria-label="Cart" title="Cart">
+                        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.5L21 8H6" />
+                            <circle cx="10" cy="20" r="1" />
+                            <circle cx="18" cy="20" r="1" />
+                        </svg>
+                        <span class="cart-count" data-cart-count aria-hidden="true" hidden></span>
+                    </button>
+                    <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-navigation">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+                <form class="nav-search-panel" id="nav-search-panel" role="search" hidden>
+                    <label class="visually-hidden" for="nav-search-input">Search gear and books</label>
+                    <input id="nav-search-input" type="search" placeholder="Search gear and books">
+                    <button type="submit" class="btn btn-forest">Search</button>
+                </form>
+            </nav>
+
+        </header>
+        <main id="main-content">
+            <!-- The Shop heading introduces the product catalog. -->
+            <section class="shop-header" aria-labelledby="shop-title">
+                <div class="container">
+                    <p class="section-kicker">Good gear, clear choices</p>
+                    <h1 id="shop-title">Shop gear that just works.</h1>
+                    <p class="hero-copy text-dark">Filter by trip, not by jargon.
+                    Compare useful gear details, or browse the supplied books.</p>
+                    <p class="product-count mb-0" id="product-count" aria-live="polite"></p>
+                </div>
+            </section>
+            <section class="filter-bar py-0" id="shop-filters" aria-label="Product filters">
+                <div class="container filter-row">
+                    <div class="row g-3 align-items-end">
+                        <div class="col-lg-4"><label class="form-label" for="shop-search">Search gear and books</label><input id="shop-search" class="form-control" type="search" placeholder="Search tents, cameras, books..." autocomplete="off"></div>
+                        <div class="col-lg-4">
+                            <span class="form-label d-block">Choose a category</span>
+                            <div class="category-pills" role="group" aria-label="Product categories">
+                                <button class="category-button active" type="button" data-category="All" aria-pressed="true">All</button>
+                                <button class="category-button" type="button" data-category="Tents" aria-pressed="false">Tents</button>
+                                <button class="category-button" type="button" data-category="Sleeping Bags" aria-pressed="false">Sleeping Bags</button>
+                                <button class="category-button" type="button" data-category="Camp Chairs" aria-pressed="false">Camp Chairs</button>
+                                <button class="category-button" type="button" data-category="Backpacks" aria-pressed="false">Backpacks</button>
+                                <button class="category-button" type="button" data-category="Cookware" aria-pressed="false">Cookware</button>
+                                <button class="category-button" type="button" data-category="Lanterns" aria-pressed="false">Lanterns</button>
+                                <button class="category-button" type="button" data-category="Accessories" aria-pressed="false">Accessories</button>
+                                <button class="category-button" type="button" data-category="Books" aria-pressed="false">Books</button>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-2">
+                            <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="beginner-only"><label class="form-check-label fw-bold" for="beginner-only">Beginner Picks only</label></div>
+                        </div>
+                        <div class="col-md-6 col-lg-2"><label class="form-label" for="sort-price">Sort by price</label><select class="form-select" id="sort-price"><option value="default">Recommended</option><option value="low">Low to High</option><option value="high">High to Low</option></select></div>
+                        <div class="col-12 d-flex justify-content-end"><button class="btn btn-outline-forest btn-sm" type="button" data-action="clear-filters">Clear Filters</button></div>
+                    </div>
+                </div>
+            </section>
+            <!-- Filters and search update this product grid. -->
+            <section aria-labelledby="products-title">
+                <div class="container">
+                    <h2 class="visually-hidden" id="products-title">Gear and books</h2>
+                    <p class="small mb-3">Gear details, ratings, and prices are sample data for this student project. Book links leave the demo; no OpenAir orders are processed.</p>
+                    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4" id="product-grid">
+                        <div class="col product-column" data-product-id="lookout-tent">
+                            <article class="product-card card h-100">
+                                <div class="product-image-wrap">
+                                    <img src="https://images.unsplash.com/photo-1710943010091-e0713435e8ed?q=80&w=1600&auto=format&fit=crop" alt="A camping chair sits beside a pitched tent." loading="lazy">
+                                    <div class="product-badges"><span class="badge-openair badge-beginner">Beginner Pick</span><span class="badge-openair badge-sale">Sale</span></div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="product-category">Tents</div>
+                                    <h3 class="product-title">Lookout 2-Person Tent</h3>
+                                    <div class="product-rating" role="img" aria-label="4.8 out of 5, 214 demo reviews"><span class="rating-stars" aria-hidden="true">★★★★★</span> 4.8 <span>(214 demo reviews)</span></div>
+                                    <p class="product-benefit">A simple shelter to anchor a first-trip gear list.</p>
+                                    <div class="spec-chips"><span class="spec-chip">5.2 lbs</span><span class="spec-chip">Sleeps 2</span><span class="spec-chip">Sets up in 5 min</span></div>
+                                    <div class="product-price">$149 <span class="old-price">$189</span></div>
+                                    <div class="card-actions mt-3"><button class="btn btn-amber" type="button" data-action="add" data-id="lookout-tent">Add to Cart</button><button class="btn btn-outline-forest" type="button" data-action="quick-view" data-id="lookout-tent">Quick View</button></div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col product-column" data-product-id="skyline-tent">
+                            <article class="product-card card h-100">
+                                <div class="product-image-wrap">
+                                    <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?q=80&w=1600&auto=format&fit=crop" alt="A view from inside a tent looking out toward trees." loading="lazy">
+                                    <div class="product-badges"><span class="badge-openair badge-best">Best Seller</span></div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="product-category">Tents</div>
+                                    <h3 class="product-title">Skyline 4-Person Tent</h3>
+                                    <div class="product-rating" role="img" aria-label="4.7 out of 5, 156 demo reviews"><span class="rating-stars" aria-hidden="true">★★★★★</span> 4.7 <span>(156 demo reviews)</span></div>
+                                    <p class="product-benefit">Room for a group, with an easy setup and a dry place to rest.</p>
+                                    <div class="spec-chips"><span class="spec-chip">8.1 lbs</span><span class="spec-chip">Sleeps 4</span><span class="spec-chip">Packs to 22 in</span></div>
+                                    <div class="product-price">$229</div>
+                                    <div class="card-actions mt-3"><button class="btn btn-amber" type="button" data-action="add" data-id="skyline-tent">Add to Cart</button><button class="btn btn-outline-forest" type="button" data-action="quick-view" data-id="skyline-tent">Quick View</button></div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col product-column" data-product-id="cloudrest-bag">
+                            <article class="product-card card h-100">
+                                <div class="product-image-wrap">
+                                    <img src="https://images.unsplash.com/photo-1698731048404-1c12d7189e48?q=80&w=1600&auto=format&fit=crop" alt="A camper packs gear beside a yellow tent." loading="lazy">
+                                    <div class="product-badges"><span class="badge-openair badge-beginner">Beginner Pick</span></div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="product-category">Sleeping Bags</div>
+                                    <h3 class="product-title">Cloudrest 30F Sleeping Bag</h3>
+                                    <div class="product-rating" role="img" aria-label="4.9 out of 5, 301 demo reviews"><span class="rating-stars" aria-hidden="true">★★★★★</span> 4.9 <span>(301 demo reviews)</span></div>
+                                    <p class="product-benefit">A warm, simple bag for spring, summer, and fall nights.</p>
+                                    <div class="spec-chips"><span class="spec-chip">2.4 lbs</span><span class="spec-chip">Fits 6 ft 2 in</span><span class="spec-chip">Rated to 30F</span></div>
+                                    <div class="product-price">$89</div>
+                                    <div class="card-actions mt-3"><button class="btn btn-amber" type="button" data-action="add" data-id="cloudrest-bag">Add to Cart</button><button class="btn btn-outline-forest" type="button" data-action="quick-view" data-id="cloudrest-bag">Quick View</button></div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col product-column" data-product-id="nightowl-bag">
+                            <article class="product-card card h-100">
+                                <div class="product-image-wrap">
+                                    <img src="https://images.unsplash.com/photo-1784813489465-beffe178dbe0?q=80&w=1600&auto=format&fit=crop" alt="A sleeping bag inside a tent with a mountain view." loading="lazy">
+                                    <div class="product-badges"><span class="badge-openair badge-sale">Sale</span></div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="product-category">Sleeping Bags</div>
+                                    <h3 class="product-title">Nightowl 15F Sleeping Bag</h3>
+                                    <div class="product-rating" role="img" aria-label="4.8 out of 5, 178 demo reviews"><span class="rating-stars" aria-hidden="true">★★★★★</span> 4.8 <span>(178 demo reviews)</span></div>
+                                    <p class="product-benefit">A warmer bag for chilly nights outdoors.</p>
+                                    <div class="spec-chips"><span class="spec-chip">3.1 lbs</span><span class="spec-chip">Fits 6 ft 4 in</span><span class="spec-chip">Rated to 15F</span></div>
+                                    <div class="product-price">$129 <span class="old-price">$149</span></div>
+                                    <div class="card-actions mt-3"><button class="btn btn-amber" type="button" data-action="add" data-id="nightowl-bag">Add to Cart</button><button class="btn btn-outline-forest" type="button" data-action="quick-view" data-id="nightowl-bag">Quick View</button></div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col product-column" data-product-id="trailseat-chair">
+                            <article class="product-card card h-100">
+                                <div class="product-image-wrap">
+                                    <img src="https://images.unsplash.com/photo-1710943010091-e0713435e8ed?q=80&w=1600&auto=format&fit=crop" alt="A camp chair stands on grass beside a tent." loading="lazy">
+                                    <div class="product-badges"><span class="badge-openair badge-beginner">Beginner Pick</span></div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="product-category">Camp Chairs</div>
+                                    <h3 class="product-title">Trailseat Folding Chair</h3>
+                                    <div class="product-rating" role="img" aria-label="4.7 out of 5, 189 demo reviews"><span class="rating-stars" aria-hidden="true">★★★★★</span> 4.7 <span>(189 demo reviews)</span></div>
+                                    <p class="product-benefit">A steady seat with a cup holder for slow camp mornings.</p>
+                                    <div class="spec-chips"><span class="spec-chip">3.9 lbs</span><span class="spec-chip">Holds 250 lbs</span><span class="spec-chip">Cup holder</span></div>
+                                    <div class="product-price">$49</div>
+                                    <div class="card-actions mt-3"><button class="btn btn-amber" type="button" data-action="add" data-id="trailseat-chair">Add to Cart</button><button class="btn btn-outline-forest" type="button" data-action="quick-view" data-id="trailseat-chair">Quick View</button></div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col product-column" data-product-id="campfire-duo-chair">
+                            <article class="product-card card h-100">
+                                <div class="product-image-wrap">
+                                    <img src="https://images.unsplash.com/photo-1793843384001-4b3c2da9f533?q=80&w=1600&auto=format&fit=crop" alt="Two folding camping chairs sit beside a lake." loading="lazy">
+                                    <div class="product-badges"></div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="product-category">Camp Chairs</div>
+                                    <h3 class="product-title">Campfire Duo Chair</h3>
+                                    <div class="product-rating" role="img" aria-label="4.6 out of 5, 92 demo reviews"><span class="rating-stars" aria-hidden="true">★★★★★</span> 4.6 <span>(92 demo reviews)</span></div>
+                                    <p class="product-benefit">Share one comfortable seat and keep small things close.</p>
+                                    <div class="spec-chips"><span class="spec-chip">9.8 lbs</span><span class="spec-chip">Holds 2 people</span><span class="spec-chip">Side pockets</span></div>
+                                    <div class="product-price">$79</div>
+                                    <div class="card-actions mt-3"><button class="btn btn-amber" type="button" data-action="add" data-id="campfire-duo-chair">Add to Cart</button><button class="btn btn-outline-forest" type="button" data-action="quick-view" data-id="campfire-duo-chair">Quick View</button></div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col product-column" data-product-id="ridgeway-backpack">
+                            <article class="product-card card h-100">
+                                <div class="product-image-wrap">
+                                    <img src="https://images.unsplash.com/photo-1624128930377-9a8b9927d76d?q=80&w=1600&auto=format&fit=crop" alt="A hiking backpack resting on a forest trail." loading="lazy">
+                                    <div class="product-badges"><span class="badge-openair badge-best">Best Seller</span></div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="product-category">Backpacks</div>
+                                    <h3 class="product-title">Ridgeway 45L Backpack</h3>
+                                    <div class="product-rating" role="img" aria-label="4.8 out of 5, 243 demo reviews"><span class="rating-stars" aria-hidden="true">★★★★★</span> 4.8 <span>(243 demo reviews)</span></div>
+                                    <p class="product-benefit">Carry what you need for a weekend, with a rain cover ready.</p>
+                                    <div class="spec-chips"><span class="spec-chip">3.2 lbs</span><span class="spec-chip">45L</span><span class="spec-chip">Rain cover included</span></div>
+                                    <div class="product-price">$119</div>
+                                    <div class="card-actions mt-3"><button class="btn btn-amber" type="button" data-action="add" data-id="ridgeway-backpack">Add to Cart</button><button class="btn btn-outline-forest" type="button" data-action="quick-view" data-id="ridgeway-backpack">Quick View</button></div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col product-column" data-product-id="daybreak-daypack">
+                            <article class="product-card card h-100">
+                                <div class="product-image-wrap">
+                                    <img src="https://images.unsplash.com/photo-1680528812422-b3d813313956?q=80&w=1600&auto=format&fit=crop" alt="A day hiker carrying a pack along a shaded trail." loading="lazy">
+                                    <div class="product-badges"><span class="badge-openair badge-beginner">Beginner Pick</span></div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="product-category">Backpacks</div>
+                                    <h3 class="product-title">Daybreak 25L Daypack</h3>
+                                    <div class="product-rating" role="img" aria-label="4.7 out of 5, 167 demo reviews"><span class="rating-stars" aria-hidden="true">★★★★★</span> 4.7 <span>(167 demo reviews)</span></div>
+                                    <p class="product-benefit">A light pack for an easy day walk from camp.</p>
+                                    <div class="spec-chips"><span class="spec-chip">1.8 lbs</span><span class="spec-chip">25L</span><span class="spec-chip">Bottle pockets</span></div>
+                                    <div class="product-price">$69</div>
+                                    <div class="card-actions mt-3"><button class="btn btn-amber" type="button" data-action="add" data-id="daybreak-daypack">Add to Cart</button><button class="btn btn-outline-forest" type="button" data-action="quick-view" data-id="daybreak-daypack">Quick View</button></div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col product-column" data-product-id="camp-kitchen-set">
+                            <article class="product-card card h-100">
+                                <div class="product-image-wrap">
+                                    <img src="https://images.unsplash.com/photo-1773762159604-0ec52bcdf918?q=80&w=1600&auto=format&fit=crop" alt="A portable camp stove with a pot and ingredients outdoors." loading="lazy">
+                                    <div class="product-badges"><span class="badge-openair badge-beginner">Beginner Pick</span></div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="product-category">Cookware</div>
+                                    <h3 class="product-title">Camp Kitchen Set, 5 piece</h3>
+                                    <div class="product-rating" role="img" aria-label="4.8 out of 5, 134 demo reviews"><span class="rating-stars" aria-hidden="true">★★★★★</span> 4.8 <span>(134 demo reviews)</span></div>
+                                    <p class="product-benefit">The basics for two, packed together to save space.</p>
+                                    <div class="spec-chips"><span class="spec-chip">2.6 lbs</span><span class="spec-chip">5 pieces</span><span class="spec-chip">Nests together</span></div>
+                                    <div class="product-price">$59</div>
+                                    <div class="card-actions mt-3"><button class="btn btn-amber" type="button" data-action="add" data-id="camp-kitchen-set">Add to Cart</button><button class="btn btn-outline-forest" type="button" data-action="quick-view" data-id="camp-kitchen-set">Quick View</button></div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col product-column" data-product-id="trail-kettle-set">
+                            <article class="product-card card h-100">
+                                <div class="product-image-wrap">
+                                    <img src="https://images.unsplash.com/photo-1770433942218-1f177e12ce81?q=80&w=1600&auto=format&fit=crop" alt="A metal camping kettle heats over a campfire." loading="lazy">
+                                    <div class="product-badges"></div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="product-category">Cookware</div>
+                                    <h3 class="product-title">Trail Kettle and Mug Set</h3>
+                                    <div class="product-rating" role="img" aria-label="4.6 out of 5, 88 demo reviews"><span class="rating-stars" aria-hidden="true">★★★★★</span> 4.6 <span>(88 demo reviews)</span></div>
+                                    <p class="product-benefit">Pour a warm drink at camp without bringing kitchen gear.</p>
+                                    <div class="spec-chips"><span class="spec-chip">1.4 lbs</span><span class="spec-chip">1.2L kettle</span><span class="spec-chip">2 mugs</span></div>
+                                    <div class="product-price">$39</div>
+                                    <div class="card-actions mt-3"><button class="btn btn-amber" type="button" data-action="add" data-id="trail-kettle-set">Add to Cart</button><button class="btn btn-outline-forest" type="button" data-action="quick-view" data-id="trail-kettle-set">Quick View</button></div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col product-column" data-product-id="firefly-lantern">
+                            <article class="product-card card h-100">
+                                <div class="product-image-wrap">
+                                    <img src="https://images.unsplash.com/photo-1774886302070-0553eb9b4215?q=80&w=1600&auto=format&fit=crop" alt="A lantern hangs inside a tent and glows at night." loading="lazy">
+                                    <div class="product-badges"><span class="badge-openair badge-best">Best Seller</span></div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="product-category">Lanterns</div>
+                                    <h3 class="product-title">Firefly Lantern</h3>
+                                    <div class="product-rating" role="img" aria-label="4.9 out of 5, 322 demo reviews"><span class="rating-stars" aria-hidden="true">★★★★★</span> 4.9 <span>(322 demo reviews)</span></div>
+                                    <p class="product-benefit">Soft light for camp, with power that lasts through the weekend.</p>
+                                    <div class="spec-chips"><span class="spec-chip">0.8 lbs</span><span class="spec-chip">40 hours</span><span class="spec-chip">Warm light</span></div>
+                                    <div class="product-price">$29</div>
+                                    <div class="card-actions mt-3"><button class="btn btn-amber" type="button" data-action="add" data-id="firefly-lantern">Add to Cart</button><button class="btn btn-outline-forest" type="button" data-action="quick-view" data-id="firefly-lantern">Quick View</button></div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col product-column" data-product-id="starlight-pro">
+                            <article class="product-card card h-100">
+                                <div class="product-image-wrap">
+                                    <img src="https://images.unsplash.com/photo-1749008078593-418ca225b82b?q=80&w=1600&auto=format&fit=crop" alt="Lanterns glow at a campsite at dusk." loading="lazy">
+                                    <div class="product-badges"><span class="badge-openair badge-sale">Sale</span></div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="product-category">Lanterns</div>
+                                    <h3 class="product-title">Starlight Lantern Pro</h3>
+                                    <div class="product-rating" role="img" aria-label="4.7 out of 5, 101 demo reviews"><span class="rating-stars" aria-hidden="true">★★★★★</span> 4.7 <span>(101 demo reviews)</span></div>
+                                    <p class="product-benefit">Choose a soft or bright glow and hang it overhead.</p>
+                                    <div class="spec-chips"><span class="spec-chip">1.1 lbs</span><span class="spec-chip">60 hours</span><span class="spec-chip">Hangs from tent</span></div>
+                                    <div class="product-price">$39 <span class="old-price">$49</span></div>
+                                    <div class="card-actions mt-3"><button class="btn btn-amber" type="button" data-action="add" data-id="starlight-pro">Add to Cart</button><button class="btn btn-outline-forest" type="button" data-action="quick-view" data-id="starlight-pro">Quick View</button></div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col product-column" data-product-id="trailview-camera">
+                            <article class="product-card card h-100">
+                                <div class="product-image-wrap">
+                                    <img src="https://images.unsplash.com/photo-1719937206098-236a481a2b6d?q=80&w=1600&auto=format&fit=crop" alt="A person holding a digital camera and memory card." loading="lazy">
+                                    <div class="product-badges"><span class="badge-openair badge-best">New</span></div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="product-category">Accessories</div>
+                                    <h3 class="product-title">Trailview Digital Camera</h3>
+                                    <p class="product-benefit">Save clear campsite and trail photos with a camera made for travel.</p>
+                                    <div class="spec-chips"><span class="spec-chip">4K video</span><span class="spec-chip">20 MP</span><span class="spec-chip">USB-C</span></div>
+                                    <div class="product-price">$179</div>
+                                    <div class="card-actions mt-3"><button class="btn btn-amber" type="button" data-action="add" data-id="trailview-camera">Add to Cart</button><button class="btn btn-outline-forest" type="button" data-action="quick-view" data-id="trailview-camera">Quick View</button></div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col product-column" data-product-id="suntrail-solar-power-bank">
+                            <article class="product-card card h-100">
+                                <div class="product-image-wrap">
+                                    <img src="https://images.unsplash.com/photo-1681263576084-e054b2d89903?q=80&w=1600&auto=format&fit=crop" alt="A portable solar panel and charger set on grass." loading="lazy">
+                                    <div class="product-badges"><span class="badge-openair badge-best">New</span></div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="product-category">Accessories</div>
+                                    <h3 class="product-title">Suntrail Solar Rechargeable Power Bank</h3>
+                                    <p class="product-benefit">Keep small devices charged away from an outlet with solar backup power.</p>
+                                    <div class="spec-chips"><span class="spec-chip">Solar charging</span><span class="spec-chip">USB-C</span><span class="spec-chip">Off-grid power</span></div>
+                                    <div class="product-price">$59</div>
+                                    <div class="card-actions mt-3"><button class="btn btn-amber" type="button" data-action="add" data-id="suntrail-solar-power-bank">Add to Cart</button><button class="btn btn-outline-forest" type="button" data-action="quick-view" data-id="suntrail-solar-power-bank">Quick View</button></div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col product-column" data-product-id="trail-creator-tripod">
+                            <article class="product-card card h-100">
+                                <div class="product-image-wrap">
+                                    <img src="https://images.unsplash.com/photo-1729074044023-bc08b8a9028c?q=80&w=1600&auto=format&fit=crop" alt="A smartphone on a small tripod recording a mountain landscape." loading="lazy">
+                                    <div class="product-badges"><span class="badge-openair badge-best">New</span></div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="product-category">Accessories</div>
+                                    <h3 class="product-title">Trail Creator Phone Tripod</h3>
+                                    <p class="product-benefit">Capture group photos and trail clips without asking someone to hold your phone.</p>
+                                    <div class="spec-chips"><span class="spec-chip">Phone mount</span><span class="spec-chip">Bluetooth remote</span><span class="spec-chip">Folds small</span></div>
+                                    <div class="product-price">$29</div>
+                                    <div class="card-actions mt-3"><button class="btn btn-amber" type="button" data-action="add" data-id="trail-creator-tripod">Add to Cart</button><button class="btn btn-outline-forest" type="button" data-action="quick-view" data-id="trail-creator-tripod">Quick View</button></div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col product-column" data-product-id="reroute-book">
+                            <article class="product-card card h-100">
+                                <div class="product-image-wrap">
+                                    <img class="book-cover" src="book-reroute.jpg" alt="Cover of Reroute: Post Grad Guide to Success by Geraldin Noemis Diaz." loading="lazy">
+                                    <div class="product-badges"><span class="badge-openair badge-best">Book</span></div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="product-category">Books</div>
+                                    <p class="product-author">by Geraldin Noemis Diaz</p>
+                                    <h3 class="product-title">Reroute: Post Grad Guide to Success — Physically, Mentally and Financially</h3>
+                                    <p class="product-benefit">A practical guide to building a balanced life after graduation.</p>
+                                    <div class="spec-chips"><span class="spec-chip">Personal growth</span><span class="spec-chip">Post-grad</span></div>
+                                    <div class="product-price book-price-note">See current price on Amazon</div>
+                                    <div class="card-actions mt-3"><a class="btn btn-amber" href="https://a.co/d/00k8V6B6" target="_blank" rel="noopener noreferrer">View on Amazon</a></div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col product-column" data-product-id="dreams-dont-cost-book">
+                            <article class="product-card card h-100">
+                                <div class="product-image-wrap">
+                                    <img class="book-cover" src="book-dream.jpg" alt="Cover of Dreams Don't Cost A Thing by Geraldin Noemis Diaz." loading="lazy">
+                                    <div class="product-badges"><span class="badge-openair badge-best">Book</span></div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="product-category">Books</div>
+                                    <p class="product-author">by Geraldin Noemis Diaz</p>
+                                    <h3 class="product-title">Dreams Don't Cost A Thing</h3>
+                                    <p class="product-benefit">An encouraging read about turning ambitious ideas into meaningful steps.</p>
+                                    <div class="spec-chips"><span class="spec-chip">Mindset</span><span class="spec-chip">Motivation</span></div>
+                                    <div class="product-price book-price-note">See current price on Amazon</div>
+                                    <div class="card-actions mt-3"><a class="btn btn-amber" href="https://a.co/d/0d27sRC7" target="_blank" rel="noopener noreferrer">View on Amazon</a></div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-12" id="no-results" hidden>
+                            <div class="no-results">
+                                <p>No items match that search. Try a different word or clear filters.</p>
+                                <button class="btn btn-forest" type="button" data-action="clear-filters">Clear Filters</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- This table compares the two tent options. -->
+            <section class="bg-sage" aria-labelledby="tent-comparison-title">
+                <div class="container">
+                    <p class="section-kicker">Choose your space</p>
+                    <h2 id="tent-comparison-title">Which tent is right for you?</h2>
+                    <p class="section-intro">
+                        Both tents are <span data-product-spec="lookout-tent" data-spec-index="2"></span>,
+                        which means good for spring, summer, and fall.
+                    </p>
+                    <div class="table-wrap">
+                        <table class="table comparison-table align-middle">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Details</th>
+                                    <th scope="col" data-product-name="lookout-tent"></th>
+                                    <th scope="col" data-product-name="skyline-tent"></th>
+                                </tr>
+                            </thead>
+                            <tbody id="tent-comparison-rows"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            <!-- Kit cards show grouped gear and calculated prices. -->
+            <section aria-labelledby="kits-title">
+                <div class="container">
+                    <p class="section-kicker">Ready-made trip plans</p>
+                    <h2 id="kits-title">Buy the kit, skip the guesswork.</h2>
+                    <p class="section-intro">Every total is shown with its math. The cart uses the same prices.</p>
+                    <div class="row g-4" id="kit-grid"></div>
+                </div>
+            </section>
+            <section class="trust-strip py-4" aria-label="Demo store details">
+                <div class="container">
+                    <div class="row g-3">
+                        <div class="col-6 col-lg-3">
+                            <div class="trust-item">Sample free-shipping threshold: $<span data-free-shipping></span></div>
+                        </div>
+                        <div class="col-6 col-lg-3">
+                            <div class="trust-item">Sample return window: <span data-free-return-days></span> days</div>
+                        </div>
+                        <div class="col-6 col-lg-3">
+                            <div class="trust-item">No real orders are processed</div>
+                        </div>
+                        <div class="col-6 col-lg-3">
+                            <div class="trust-item">Beginner-friendly explanations</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <!-- Shared footer: newsletter signup and useful page links. -->
+        <footer class="site-footer" id="newsletter">
+            <div class="container">
+                <div class="row g-4">
+                    <div class="col-lg-4">
+                        <a class="footer-brand" href="index.html" aria-label="OpenAir Adventure home">
+                            <img class="footer-brand-image" src="openair-adventure-logo.png" alt="OpenAir Adventure" width="2172" height="724">
+                        </a>
+                        <p class="footer-slogan">Slow down. Look up.</p>
+                        <p>New here? Start with the <a href="index.html#trip-builder">First Trip Builder</a>.</p>
+                    </div>
+                    <div class="col-lg-3">
+                        <h2 class="h4">Find your way</h2>
+                        <ul class="footer-links">
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="shop.html">Shop</a></li>
+                            <li><a href="index.html#forestry">Forestry</a></li>
+                            <li><a href="about.html">About</a></li>
+                            <li><a href="about.html#contact">Contact</a></li>
+                            <li><a href="index.html#trip-builder">Builder</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="newsletter-box">
+                            <h2 class="h4">Get one simple trip idea each month.</h2>
+                            <form data-newsletter-form>
+                                <div class="mb-2"><label class="form-label" for="newsletter-email">Email</label><input class="form-control" id="newsletter-email" name="email" type="email" autocomplete="email" required></div>
+                                <button class="btn btn-amber" type="submit">Subscribe</button>
+                                <p class="form-status form-note" aria-live="polite"></p>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-fineprint">
+                    <p class="mb-1">© OpenAir Adventure, Team #<span data-team-number></span>, America On Tech, <span data-school-term></span></p>
+                    <p class="mb-0">A student project for a fictional client. No real orders are processed.</p>
+                </div>
+            </div>
+        </footer>
+        <!-- The backdrop darkens the page while the cart drawer is open. -->
+        <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+        <!-- The cart drawer lists items, quantities, and the current total. -->
+        <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-heading" aria-hidden="true" inert tabindex="-1">
+            <div class="cart-drawer-header">
+                <h2 id="cart-heading">Your cart</h2>
+                <button class="drawer-close" id="cart-close" type="button" data-cart-close aria-label="Close cart">×</button>
+            </div>
+            <div class="cart-items" id="cart-items" aria-live="polite"></div>
+            <div class="cart-drawer-footer">
+                <div class="d-flex justify-content-between align-items-center mb-2"><span>Free shipping at $<span data-free-shipping></span></span><span id="shipping-message" class="small fw-bold"></span></div>
+                <progress class="shipping-track" id="shipping-fill" aria-label="Free shipping progress"></progress>
+                <p class="kit-saving-line small mt-2 mb-1" id="cart-discount" hidden></p>
+                <div class="d-flex justify-content-between fs-5 fw-bold mt-3"><span>Total</span><span id="cart-subtotal"></span></div>
+                <p class="small mb-3">Shipping is $<span data-demo-shipping></span> in this demo.</p>
+                <button class="btn btn-amber w-100" type="button" id="checkout-button" data-action="checkout" disabled>Demo Checkout</button>
+            </div>
+        </aside>
+        <!-- Quick View shows product details without leaving the page. -->
+        <div class="modal fade" id="quick-view-modal" tabindex="-1" aria-labelledby="quick-view-title" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 class="modal-title fs-4" id="quick-view-title">Gear details</h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row g-4 align-items-center">
+                            <div class="col-md-6"><img class="quick-view-image" id="quick-view-image" src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?q=80&w=1600&auto=format&fit=crop" alt="A tent beneath the open sky at camp."></div>
+                            <div class="col-md-6">
+                                <p class="product-category" id="quick-view-category"></p>
+                                <p class="product-rating rating-stars" id="quick-view-rating"></p>
+                                <p id="quick-view-benefit"></p>
+                                <ul id="quick-view-specs"></ul>
+                                <p class="small"><span data-product-spec="lookout-tent" data-spec-index="2"></span> means good for spring, summer, and fall.
+                                    Lumens means how bright a light is.
+                                A temperature rating means the coldest night a bag is made for.</p>
+                                <p class="product-price"><span id="quick-view-price"></span> <span class="old-price" id="quick-view-old-price"></span></p>
+                                <p class="fw-bold text-brown" id="quick-view-saving" aria-live="polite"></p>
+                                <button class="btn btn-amber" id="quick-view-add" type="button">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- This modal demonstrates checkout without placing a real order. -->
+        <div class="modal fade" id="checkout-modal" tabindex="-1" aria-labelledby="checkout-title" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 class="modal-title fs-4" id="checkout-title">Demo checkout</h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>This is a student demo checkout. No real order is placed.</p>
+                        <p class="form-status" id="checkout-confirmation" aria-live="polite"></p>
+                    </div>
+                    <div class="modal-footer"><button class="btn btn-outline-forest" type="button" data-bs-dismiss="modal">Keep shopping</button><button class="btn btn-amber" type="button" data-action="place-order">Place Demo Order</button></div>
+                </div>
+            </div>
+        </div>
+        <!-- Toasts confirm actions such as adding an item to the cart. -->
+        <div class="toast-stack" aria-live="polite" aria-atomic="true">
+            <div class="site-toast" id="cart-toast" role="status" hidden><span id="toast-message">Added to cart</span><button class="btn btn-amber btn-sm" type="button" data-action="toast-cart">View Cart</button></div>
+        </div>
+        <!-- Bootstrap provides the dropdown, collapse, and modal behavior. -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+        <!-- This shared script powers the page-specific features. -->
+        <script src="script.js"></script>
+    </body>
+</html>

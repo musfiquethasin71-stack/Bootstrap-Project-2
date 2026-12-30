@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="Simple, reliable camping gear for a calm first trip outdoors.">
+        <title>Home | OpenAir Adventure</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+        
+        <!--This JavaScript controls whether the welcome screen should appear-->
+        <script>
+            try {
+            if (localStorage.getItem("openair-welcome-seen") !== "true") {
+            localStorage.setItem("openair-welcome-seen", "true");
+            document.documentElement.classList.add("show-welcome");
+            document.documentElement.dataset.welcomeStartedAt = Date.now();
+            }
+            } catch (error) {
+            document.documentElement.classList.add("show-welcome");
+            document.documentElement.dataset.welcomeStartedAt = Date.now();
+            }
+        </script>
+        <link href="styles.css" rel="stylesheet">
+    </head>
+    <body>
+        <!-- Shared header: brand, search, cart, and the menu. -->
+        <header class="site-header">
+            <a class="brand-lockup" href="index.html" aria-label="OpenAir Adventure home">
+                <img class="brand-image" src="openair-adventure-logo.png" alt="OpenAir Adventure logo: Slow down. Look up." width="2172" height="724">
+            </a>
+            <nav class="site-navbar glass-navbar" aria-label="Main navigation">
+                <div class="navbar-links" id="main-navigation">
+                    <span class="nav-active-pill" data-nav-pill aria-hidden="true"></span>
+                    <a class="nav-link" data-tab="home" href="index.html">
+                        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" />
+                        </svg>
+                        <span class="nav-label">Home</span>
+                    </a>
+                    <a class="nav-link" data-tab="shop" href="shop.html">
+                        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M4 8h16l-1 13H5L4 8Zm4 0a4 4 0 0 1 8 0M8 12v1m8-1v1" />
+                        </svg>
+                        <span class="nav-label">Shop</span>
+                    </a>
+                    <a class="nav-link" data-tab="forestry" href="#forestry">
+                        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="m12 3 8 12h-5l4 6H5l4-6H4z" />
+                            <path d="M12 14v7" />
+                        </svg>
+                        <span class="nav-label">Forestry</span>
+                    </a>
+                    <a class="nav-link" data-tab="builder" href="#trip-builder">
+                        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="m15.8 8.2-2.5 5.1-5.1 2.5 2.5-5.1z" />
+                        </svg>
+                        <span class="nav-label">Builder</span>
+                    </a>
+                    <a class="nav-link" data-tab="about" href="about.html">
+                        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M12 11v5m0-8h.01" />
+                        </svg>
+                        <span class="nav-label">About</span>
+                    </a>
+                    <a class="nav-link" data-tab="contact" href="about.html" data-scroll-target="contact">
+                        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="5" width="18" height="14" rx="2" />
+                            <path d="m4 7 8 6 8-6" />
+                        </svg>
+                        <span class="nav-label">Contact</span>
+                    </a>
+                </div>
+                <div class="nav-tools">
+                    <button class="nav-icon-button" id="navbar-search" type="button" aria-label="Search" aria-expanded="false">
+                        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="10.8" cy="10.8" r="6.8" />
+                            <path d="m16 16 5 5" />
+                        </svg>
+                    </button>
+                    <button class="nav-icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Enable dark mode" title="Enable dark mode" aria-pressed="false">
+                        <svg class="nav-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z" />
+                        </svg>
+                        <svg class="nav-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4" />
+                            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+                        </svg>
+                    </button>
+                    <span class="nav-divider" aria-hidden="true"></span>
+                    <button class="nav-icon-button cart-icon-button" type="button" data-cart-open aria-label="Cart" title="Cart">
+                        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.5L21 8H6" />
+                            <circle cx="10" cy="20" r="1" />
+                            <circle cx="18" cy="20" r="1" />
+                        </svg>
+                        <span class="cart-count" data-cart-count aria-hidden="true" hidden></span>
+                    </button>
+                    <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-navigation">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+                <form class="nav-search-panel" id="nav-search-panel" role="search" hidden>
+                    <label class="visually-hidden" for="nav-search-input">Search gear and books</label>
+                    <input id="nav-search-input" type="search" placeholder="Search gear and books">
+                    <button type="submit" class="btn btn-forest">Search</button>
+                </form>
+            </nav>
+        </header>
+
+        <!-- Welcome screen: click the amber button to dismiss it. -->
+        <div class="welcome-splash splash-pending" id="welcome-splash" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+            <div class="welcome-card">
+                <p class="section-kicker">A good trip starts with a pause</p>
+                <h2 id="welcome-title">Welcome to OpenAir Adventure.</h2>
+                <p>Simple gear, clear choices, and more time looking up.</p>
+                <button class="welcome-pill" type="button">Start exploring</button>
+            </div>
+        </div>
+
+        <main id="main-content">
+            <!-- Hero: introduces the brand and its camping message. -->
+            <section class="hero" aria-labelledby="home-title">
+                <img class="hero-image" src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?q=80&w=1600&auto=format&fit=crop" alt="Looking out from inside a tent toward the trees.">
+                <div class="container hero-content">
+                    <div class="row align-items-center g-5">
+                        <div class="col-lg-7">
+                            <p class="section-kicker text-light">A softer start outside</p>
+                            <h1 id="home-title" tabindex="-1">Slow down. Look up.</h1>
+                            <p class="hero-copy">Camping gear that just works, for your first trip and every trip after.</p>
+                            <div class="d-flex flex-wrap gap-2">
+                                <a class="btn btn-amber" href="shop.html">Shop Beginner Gear</a>
+                                <a class="btn btn-outline-ivory" href="#trip-builder">Plan My First Trip</a>
+                            </div>
+                            <p class="hero-trust">Demo store with <span data-free-return-days>30</span>-day sample return notes. Beginner friendly. No jargon.</p>
+                        </div>
+                        <div class="col-lg-5">
+                            <div class="hero-photo-wrap">
+                                <img src="https://images.unsplash.com/photo-1710943010091-e0713435e8ed?q=80&w=1600&auto=format&fit=crop" alt="A camping chair sits beside a pitched tent.">
+                            </div>
+                            <p class="photo-caption text-light">A little room to breathe.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Three simple steps help a first-time camper prepare. -->
+            <section class="trip-steps" aria-labelledby="steps-title">
+                <div class="container">
+                    <div class="text-center mb-5">
+                        <p class="section-kicker">A simple way in</p>
+                        <h2 id="steps-title">Your first trip, in <span data-trip-step-count>3</span> simple steps.</h2>
+                        <p class="section-intro mx-auto">Pick a place, pack the basics, and give yourself a night under the stars.</p>
+                    </div>
+                    <div class="row g-4" id="trip-step-cards">
+                        <div class="col-md-4">
+                            <article class="step-card card">
+                                <div class="image-frame">
+                                    <img loading="lazy" src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&w=1600&auto=format&fit=crop" alt="A quiet trail winding into green mountains.">
+                                </div>
+                                <div class="card-body">
+                                    <span class="step-number">1</span>
+                                    <h3 class="mt-3">Pick your trip</h3>
+                                    <p>Choose one night close to home. You do not need a big plan to begin.</p>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-4">
+                            <article class="step-card card">
+                                <div class="image-frame">
+                                    <img loading="lazy" src="https://images.unsplash.com/photo-1624128930377-9a8b9927d76d?q=80&w=1600&auto=format&fit=crop" alt="A backpack ready for a short forest walk.">
+                                </div>
+                                <div class="card-body">
+                                    <span class="step-number">2</span>
+                                    <h3 class="mt-3">Pack your kit</h3>
+                                    <p>Start with a tent, a warm bag, and a light. Add only what your trip needs.</p>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-4">
+                            <article class="step-card card">
+                                <div class="image-frame">
+                                    <img loading="lazy" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1600&auto=format&fit=crop" alt="Stars appearing above a mountain campsite.">
+                                </div>
+                                <div class="card-body">
+                                    <span class="step-number">3</span>
+                                    <h3 class="mt-3">Sleep under the stars</h3>
+                                    <p>Let the fresh air and a slower pace do the rest.</p>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- The tent story shows the featured tent in use. -->
+            <section class="tent-story" aria-labelledby="tent-story-title">
+                <div class="container">
+                    <div class="row g-5 align-items-start">
+                        <div class="col-md-5">
+                            <div class="tent-pin">
+                                <p class="section-kicker">A tent that feels easy</p>
+                                <h2 id="tent-story-title">Meet the Lookout Tent.</h2>
+                                <div class="tent-photo">
+                                    <img id="tent-story-image" src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?q=80&w=1600&auto=format&fit=crop" alt="Looking out from inside a tent toward the trees.">
+                                </div>
+                                <button class="btn btn-amber tent-cta" type="button" data-action="add" data-id="lookout-tent">
+                                    Add Lookout Tent to Cart, <span data-product-price="lookout-tent">$149</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-7">
+                            <article class="tent-story-step is-active" data-image="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?q=80&w=1600&auto=format&fit=crop" data-alt="Looking out from inside a tent toward the trees.">
+                                <h3><span data-story-number>01</span> Pitches in <span data-story-setup>5 minutes</span></h3>
+                                <p>Clear steps make setup quick, even on your first trip.</p>
+                            </article>
+                            <article class="tent-story-step" data-image="https://images.unsplash.com/photo-1504851149312-7a075b496cc7?q=80&w=1600&auto=format&fit=crop" data-alt="Stars visible through trees at night.">
+                                <h3><span data-story-number>02</span> Plan for changing conditions</h3>
+                                <p>Check local guidance and the forecast, then bring layers and a light suited to your plans.</p>
+                            </article>
+                            <article class="tent-story-step" data-image="https://images.unsplash.com/photo-1698731048404-1c12d7189e48?q=80&w=1600&auto=format&fit=crop" data-alt="A camper packs gear beside a tent.">
+                                <h3><span data-story-number>03</span> Pack with a short list</h3>
+                                <p>Keep essentials easy to reach with a simple packing list.</p>
+                            </article>
+                            <article class="tent-story-step" data-image="https://images.unsplash.com/photo-1475483768296-6163e08872a1?q=80&w=1600&auto=format&fit=crop" data-alt="Campers share an evening around a fire.">
+                                <h3><span data-story-number>04</span> Sleeps <span data-story-sleeps>2</span> comfortably</h3>
+                                <p>Bring a friend or enjoy the extra room on your own.</p>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured gear links visitors to popular products. -->
+            <section aria-labelledby="featured-title">
+                <div class="container">
+                    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+                        <div>
+                            <p class="section-kicker">Start here</p>
+                            <h2 id="featured-title">Gear you can trust.</h2>
+                            <p class="section-intro mb-0">Simple picks for a first night outside.</p>
+                            <p class="small mb-0">Fictional demo items: gear specifications and prices are sample data; no real orders are placed.</p>
+                        </div>
+                        <a class="btn btn-outline-forest" href="shop.html">See all <span data-product-count>17</span> products</a>
+                    </div>
+                    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4" id="featured-products">
+                        <div class="col product-column">
+                            <article class="product-card card h-100">
+                                <div class="product-image-wrap">
+                                    <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?q=80&w=1600&auto=format&fit=crop" alt="Looking out from inside a tent toward the trees." loading="lazy">
+                                    <div class="product-badges">
+                                        <span class="badge-openair badge-beginner">Beginner Pick</span>
+                                        <span class="badge-openair badge-sale">Sale</span>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="product-category">Tents</div>
+                                    <h3 class="product-title">Lookout 2-Person Tent</h3>
+                                    <p class="product-benefit">A simple shelter to anchor a first-trip gear list.</p>
+                                    <div class="product-price">$149 <span class="old-price">$189</span></div>
+                                    <div class="card-actions mt-3">
+                                        <button class="btn btn-amber" type="button" data-action="add" data-id="lookout-tent">Add to Cart</button>
+                                        <button class="btn btn-outline-forest" type="button" data-action="quick-view" data-id="lookout-tent">Quick View</button>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col product-column">
+                            <article class="product-card card h-100">
+                                <div class="product-image-wrap">
+                                    <img src="https://images.unsplash.com/photo-1698731048404-1c12d7189e48?q=80&w=1600&auto=format&fit=crop" alt="A camper packs gear beside a yellow tent." loading="lazy">
+                                    <div class="product-badges">
+                                        <span class="badge-openair badge-beginner">Beginner Pick</span>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="product-category">Sleeping Bags</div>
+                                    <h3 class="product-title">Cloudrest 30F Sleeping Bag</h3>
+                                    <p class="product-benefit">A warm, simple bag for spring, summer, and fall nights.</p>
+                                    <div class="product-price">$89</div>
+                                    <div class="card-actions mt-3">
+                                        <button class="btn btn-amber" type="button" data-action="add" data-id="cloudrest-bag">Add to Cart</button>
+                                        <button class="btn btn-outline-forest" type="button" data-action="quick-view" data-id="cloudrest-bag">Quick View</button>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col product-column">
+                            <article class="product-card card h-100">
+                                <div class="product-image-wrap">
+                                    <img src="https://images.unsplash.com/photo-1710943010091-e0713435e8ed?q=80&w=1600&auto=format&fit=crop" alt="A camp chair stands on grass beside a tent." loading="lazy">
+                                    <div class="product-badges">
+                                        <span class="badge-openair badge-beginner">Beginner Pick</span>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="product-category">Camp Chairs</div>
+                                    <h3 class="product-title">Trailseat Folding Chair</h3>
+                                    <p class="product-benefit">A steady seat with a cup holder for slow camp mornings.</p>
+                                    <div class="product-price">$49</div>
+                                    <div class="card-actions mt-3">
+                                        <button class="btn btn-amber" type="button" data-action="add" data-id="trailseat-chair">Add to Cart</button>
+                                        <button class="btn btn-outline-forest" type="button" data-action="quick-view" data-id="trailseat-chair">Quick View</button>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col product-column">
+                            <article class="product-card card h-100">
+                                <div class="product-image-wrap">
+                                    <img src="https://images.unsplash.com/photo-1774886302070-0553eb9b4215?q=80&w=1600&auto=format&fit=crop" alt="A lantern hangs inside a tent and glows at night." loading="lazy">
+                                    <div class="product-badges">
+                                        <span class="badge-openair badge-best">Best Seller</span>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="product-category">Lanterns</div>
+                                    <h3 class="product-title">Firefly Lantern</h3>
+                                    <p class="product-benefit">Soft light for camp, with power that lasts through the weekend.</p>
+                                    <div class="product-price">$29</div>
+                                    <div class="card-actions mt-3">
+                                        <button class="btn btn-amber" type="button" data-action="add" data-id="firefly-lantern">Add to Cart</button>
+                                        <button class="btn btn-outline-forest" type="button" data-action="quick-view" data-id="firefly-lantern">Quick View</button>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Category links open the matching Shop filter. -->
+            <section class="bg-sage" aria-labelledby="pack-title">
+                <div class="container">
+                    <div class="row align-items-center g-4">
+                        <div class="col-lg-5">
+                            <p class="section-kicker">The basics</p>
+                            <h2 id="pack-title">What is inside your pack?</h2>
+                            <p>Start with 6 core gear types. Pick a category to see a short list with clear demo prices.</p>
+                        </div>
+                        <div class="col-lg-7">
+                            <div class="row row-cols-2 row-cols-md-3 g-3">
+                                <div class="col"><a class="btn btn-forest w-100" href="shop.html?category=Tents">Tent</a></div>
+                                <div class="col"><a class="btn btn-forest w-100" href="shop.html?category=Sleeping%20Bags">Sleeping Bag</a></div>
+                                <div class="col"><a class="btn btn-forest w-100" href="shop.html?category=Camp%20Chairs">Chair</a></div>
+                                <div class="col"><a class="btn btn-forest w-100" href="shop.html?category=Backpacks">Backpack</a></div>
+                                <div class="col"><a class="btn btn-forest w-100" href="shop.html?category=Cookware">Cookware</a></div>
+                                <div class="col"><a class="btn btn-forest w-100" href="shop.html?category=Lanterns">Lantern</a></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dawn to Dusk changes as each story chapter enters view. -->
+            <section class="dusk-story" id="dusk-story" data-phase="morning" aria-labelledby="dusk-title">
+                <div class="container">
+                    <p class="section-kicker">A day outside</p>
+                    <h2 id="dusk-title">Dawn to Dusk.</h2>
+                    <p class="section-intro">One calm moment at a time.</p>
+                    <article class="dusk-chapter fade-in" data-phase="morning">
+                        <span class="section-kicker">Morning</span>
+                        <h3>Wake up slow. Coffee outside.</h3>
+                        <p>Let the first light find you.</p>
+                        <img loading="lazy" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=1600&auto=format&fit=crop" alt="Morning light touching the mountains near camp.">
+                    </article>
+                    <article class="dusk-chapter fade-in" data-phase="afternoon">
+                        <span class="section-kicker">Afternoon</span>
+                        <h3>Walk far. Carry light.</h3>
+                        <p>Take the small trail and leave the noise behind.</p>
+                        <img loading="lazy" src="https://images.unsplash.com/photo-1680528812422-b3d813313956?q=80&w=1600&auto=format&fit=crop" alt="A hiker walking through a green forest trail.">
+                    </article>
+                    <article class="dusk-chapter fade-in" data-phase="sunset">
+                        <span class="section-kicker">Sunset</span>
+                        <h3>Cook simple. Watch the sky change.</h3>
+                        <p>Share a warm meal as the day winds down.</p>
+                        <img loading="lazy" src="https://images.unsplash.com/photo-1500534623283-312aade485b7?q=80&w=1600&auto=format&fit=crop" alt="A simple meal set out at a campsite.">
+                    </article>
+                    <article class="dusk-chapter fade-in" data-phase="night">
+                        <span class="section-kicker">Night</span>
+                        <h3>Sleep well. Look up.</h3>
+                        <p>Keep one warm light close, then let the stars take over.</p>
+                        <span class="night-stars" aria-hidden="true">✦ ✦ ✦</span>
+                        <span class="lantern-glow" aria-hidden="true"></span>
+                        <img loading="lazy" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1600&auto=format&fit=crop" alt="Stars above a mountain campsite at night.">
+                    </article>
+                </div>
+            </section>
+
+            <!-- The gallery shows scenes from a relaxed camping trip. -->
+            <section aria-labelledby="gallery-title">
+                <div class="container">
+                    <p class="section-kicker">Little moments outside</p>
+                    <h2 id="gallery-title">A first trip, one moment at a time.</h2>
+                    <p class="section-intro">A few small reasons to go.</p>
+                    <div class="scrapbook">
+                        <figure>
+                            <img loading="lazy" src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?q=80&w=1600&auto=format&fit=crop" alt="Looking out from inside a tent toward the trees.">
+                            <figcaption class="photo-caption">First night out, June</figcaption>
+                        </figure>
+                        <figure>
+                            <img loading="lazy" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=1600&auto=format&fit=crop" alt="Sunrise over a quiet mountain valley.">
+                            <figcaption class="photo-caption">Sunrise, no alarm</figcaption>
+                        </figure>
+                        <figure>
+                            <img loading="lazy" src="https://images.unsplash.com/photo-1475483768296-6163e08872a1?q=80&w=1600&auto=format&fit=crop" alt="Friends spending a relaxed evening at camp.">
+                            <figcaption class="photo-caption">Our tiny kitchen</figcaption>
+                        </figure>
+                        <figure>
+                            <img loading="lazy" src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&w=1600&auto=format&fit=crop" alt="A misty trail opening into the hills.">
+                            <figcaption class="photo-caption">A trail with no rush</figcaption>
+                        </figure>
+                        <figure>
+                            <img loading="lazy" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1600&auto=format&fit=crop" alt="A still mountain lake surrounded by peaks.">
+                            <figcaption class="photo-caption">Water, trees, quiet</figcaption>
+                        </figure>
+                        <figure>
+                            <img loading="lazy" src="https://images.unsplash.com/photo-1504851149312-7a075b496cc7?q=80&w=1600&auto=format&fit=crop" alt="Stars visible through trees at night.">
+                            <figcaption class="photo-caption">Stars over camp</figcaption>
+                        </figure>
+                    </div>
+                    <p class="small mt-3">Sample scenes for this student project, not customer photos.</p>
+                </div>
+            </section>
+
+            <!-- These reasons connect the gear to first-time campers. -->
+            <section class="bg-sky" aria-labelledby="why-title">
+                <div class="container">
+                    <div class="row g-5 align-items-center">
+                        <div class="col-lg-5">
+                            <p class="section-kicker">Simple by design</p>
+                            <h2 id="why-title">Why first-timers pick OpenAir.</h2>
+                        </div>
+                        <div class="col-lg-7">
+                            <div class="why-card mb-3">
+                                <h3>Simple, not technical</h3>
+                                <p class="mb-0">Short lists and plain words help you choose without studying gear.</p>
+                            </div>
+                            <div class="why-card mb-3">
+                                <h3>Made to stay reliable</h3>
+                                <p class="mb-0">Dependable basics help keep your attention on the trip.</p>
+                            </div>
+                            <div class="why-card">
+                                <h3>Made for small starts</h3>
+                                <p class="mb-0">A one-night plan keeps the first step easy to manage.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Demo quotes show the feedback style for the store. -->
+            <section aria-labelledby="testimonials-title">
+                <div class="container">
+                    <p class="section-kicker">Words from demo campers</p>
+                    <h2 id="testimonials-title">A little less to worry about.</h2>
+                    <p class="small">Sample quotes for the school project. These are not real customer reviews.</p>
+                    <div class="row g-4 mt-2">
+                        <div class="col-md-4">
+                            <article class="testimonial-card card p-4">
+                                <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                                <blockquote>“I knew what to pack before I left home.”</blockquote>
+                                <p class="fw-bold mb-0">Sam, demo first trip</p>
+                            </article>
+                        </div>
+                        <div class="col-md-4">
+                            <article class="testimonial-card card p-4">
+                                <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                                <blockquote>“The kit total made my weekend easy to plan.”</blockquote>
+                                <p class="fw-bold mb-0">Jamie, demo weekend trip</p>
+                            </article>
+                        </div>
+                        <div class="col-md-4">
+                            <article class="testimonial-card card p-4">
+                                <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                                <blockquote>“I did not need to learn gear words first.”</blockquote>
+                                <p class="fw-bold mb-0">Taylor, demo first trip</p>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- The Builder recommends gear from visitor answers. -->
+            <section class="bg-sage" id="trip-builder" aria-labelledby="builder-title">
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-9">
+                            <p class="section-kicker">A short guide, made for you</p>
+                            <h2 id="builder-title">Plan my first trip.</h2>
+                            <p class="section-intro">Answer four quick questions and get one clear kit suggestion.</p>
+                            <div class="soft-panel" id="builder-content" aria-live="polite">
+                                <p class="mb-2">Use our interactive four-question guide to pick a First Night, Weekend, Family, or Cold Night kit.</p>
+                                <a class="btn btn-amber" href="shop.html">Browse Starter Kits in Shop</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- The home page links directly to both books. -->
+            <section class="books-section" aria-labelledby="books-title">
+                <div class="container">
+                    <p class="section-kicker">More ways to grow</p>
+                    <h2 id="books-title">Books for the road ahead.</h2>
+                    <p class="section-intro">Optional recommended reading. Links open Amazon in a new tab outside this student demo.</p>
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <article class="card book-card h-100">
+                                <img class="card-img-top book-cover" src="book-reroute.jpg" alt="Book cover: Reroute: Post Grad Guide to Success — Physically, Mentally and Financially by Geraldin Noemis Diaz" loading="lazy">
+                                <div class="card-body d-flex flex-column">
+                                    <p class="product-author">by Geraldin Noemis Diaz</p>
+                                    <h3 class="card-title">Reroute: Post Grad Guide to Success — Physically, Mentally and Financially</h3>
+                                    <p class="small mb-3">External Amazon link (leaves this demo store).</p>
+                                    <a class="btn btn-amber mt-auto align-self-start" href="https://a.co/d/00k8V6B6" target="_blank" rel="noopener noreferrer">View on Amazon</a>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-6">
+                            <article class="card book-card h-100">
+                                <img class="card-img-top book-cover" src="book-dream.jpg" alt="Book cover: Dreams Don't Cost A Thing by Geraldin Noemis Diaz" loading="lazy">
+                                <div class="card-body d-flex flex-column">
+                                    <p class="product-author">by Geraldin Noemis Diaz</p>
+                                    <h3 class="card-title">Dreams Don't Cost A Thing</h3>
+                                    <p class="small mb-3">External Amazon link (leaves this demo store).</p>
+                                    <a class="btn btn-amber mt-auto align-self-start" href="https://a.co/d/0d27sRC7" target="_blank" rel="noopener noreferrer">View on Amazon</a>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="forestry-preview bg-sage" id="forestry" aria-labelledby="forestry-title">
+                <div class="container">
+                    <div class="row g-4 align-items-center">
+                        <div class="col-lg-5">
+                            <p class="section-kicker">Care for the places we visit</p>
+                            <h2 id="forestry-title">Leave the forest as you found it.</h2>
+                            <p class="section-intro">Local rules vary, so check the land manager’s guidance before every trip. These simple habits help protect trails, plants, wildlife, and other visitors.</p>
+                        </div>
+                        <div class="col-lg-7">
+                            <ul class="forestry-principles list-unstyled mb-0">
+                                <li><strong>Plan ahead and check local rules</strong><span>Read current alerts, permits, site rules, and weather guidance. Check fire restrictions before using a stove or campfire.</span></li>
+                                <li><strong>Travel and camp on durable surfaces</strong><span>Use marked trails and established campsites where allowed. Avoid widening sites and follow local rules for camping near water.</span></li>
+                                <li><strong>Pack out waste; leave what you find</strong><span>Carry out trash, leftover food, and litter. Leave plants, rocks, and historic objects in place; do not dig or build camp furniture.</span></li>
+                                <li><strong>Respect wildlife and other visitors</strong><span>Observe animals from a distance, never feed them, and secure food as local rules require. Keep noise low and yield on trails.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="h5">Trusted references</h3>
+                        <p class="small">Guidance is general; follow the current rules for the specific forest, park, or campsite.</p>
+                        <ul class="list-unstyled d-flex flex-column flex-sm-row gap-2 mb-0">
+                            <li><a href="https://www.fs.usda.gov/about-agency/law-enforcement-investigations/safety-crime-prevention/no-trace-ethics" target="_blank" rel="noopener noreferrer">U.S. Forest Service: No Trace Ethics</a></li>
+                            <li><a href="https://www.fs.usda.gov/r01/beaverhead-deerlodge/safety-ethics/leave-no-trace" target="_blank" rel="noopener noreferrer">Beaverhead-Deerlodge National Forest: Leave No Trace</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Shared footer: newsletter signup and useful page links. -->
+        <footer class="site-footer" id="newsletter">
+            <div class="container">
+                <div class="row g-4">
+                    <div class="col-lg-4">
+                        <a class="footer-brand" href="index.html" aria-label="OpenAir Adventure home">
+                            <img class="footer-brand-image" src="openair-adventure-logo.png" alt="OpenAir Adventure" width="2172" height="724">
+                        </a>
+                        <p class="footer-slogan">Slow down. Look up.</p>
+                        <p>New here? Start with the <a href="index.html#trip-builder">First Trip Builder</a>.</p>
+                    </div>
+                    <div class="col-lg-3">
+                        <h2 class="h4">Find your way</h2>
+                        <ul class="footer-links">
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="shop.html">Shop</a></li>
+                            <li><a href="#forestry">Forestry</a></li>
+                            <li><a href="about.html">About</a></li>
+                            <li><a href="about.html#contact">Contact</a></li>
+                            <li><a href="#trip-builder">Builder</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="newsletter-box">
+                            <h2 class="h4">Get one simple trip idea each month.</h2>
+                            <form data-newsletter-form>
+                                <div class="mb-2">
+                                    <label class="form-label" for="newsletter-email">Email</label>
+                                    <input class="form-control" id="newsletter-email" name="email" type="email" autocomplete="email" required>
+                                </div>
+                                <button class="btn btn-amber" type="submit">Subscribe</button>
+                                <p class="form-status form-note" aria-live="polite"></p>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-fineprint">
+                    <p class="mb-1">© OpenAir Adventure, Team #<span data-team-number>3</span>, America On Tech, <span data-school-term>Fall 2026</span></p>
+                    <p class="mb-0">A student project for a fictional client. No real orders are processed.</p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- The backdrop darkens the page while the cart drawer is open. -->
+        <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+
+        <!-- The cart drawer lists items, quantities, and the current total. -->
+        <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-heading" aria-hidden="true" inert tabindex="-1">
+            <div class="cart-drawer-header">
+                <h2 id="cart-heading">Your cart</h2>
+                <button class="drawer-close" id="cart-close" type="button" data-cart-close aria-label="Close cart">×</button>
+            </div>
+            <div class="cart-items" id="cart-items" aria-live="polite"></div>
+            <div class="cart-drawer-footer">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span>Free shipping at $<span data-free-shipping>75</span></span>
+                    <span id="shipping-message" class="small fw-bold"></span>
+                </div>
+                <progress class="shipping-track" id="shipping-fill" value="0" max="75" aria-label="Free shipping progress"></progress>
+                <p class="kit-saving-line small mt-2 mb-1" id="cart-discount" hidden></p>
+                <div class="d-flex justify-content-between fs-5 fw-bold mt-3">
+                    <span>Total</span>
+                    <span id="cart-subtotal">$0</span>
+                </div>
+                <p class="small mb-3">Shipping is $<span data-demo-shipping>0</span> in this demo.</p>
+                <button class="btn btn-amber w-100" type="button" id="checkout-button" data-action="checkout" disabled>Demo Checkout</button>
+            </div>
+        </aside>
+
+        <!-- Quick View shows product details without leaving the page. -->
+        <div class="modal fade" id="quick-view-modal" tabindex="-1" aria-labelledby="quick-view-title" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 class="modal-title fs-4" id="quick-view-title">Gear details</h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row g-4 align-items-center">
+                            <div class="col-md-6">
+                                <img class="quick-view-image" id="quick-view-image" src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?q=80&w=1600&auto=format&fit=crop" alt="A tent beneath the open sky at camp.">
+                            </div>
+                            <div class="col-md-6">
+                                <p class="product-category" id="quick-view-category"></p>
+                                <p class="product-rating rating-stars" id="quick-view-rating"></p>
+                                <p id="quick-view-benefit"></p>
+                                <ul id="quick-view-specs"></ul>
+                                <p class="small"><span data-product-spec="lookout-tent" data-spec-index="2">3-season</span> means good for spring, summer, and fall. Lumens means how bright a light is. A temperature rating means the coldest night a bag is made for.</p>
+                                <p class="product-price"><span id="quick-view-price"></span> <span class="old-price" id="quick-view-old-price"></span></p>
+                                <p class="fw-bold text-brown" id="quick-view-saving" aria-live="polite"></p>
+                                <button class="btn btn-amber" id="quick-view-add" type="button">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- This modal demonstrates checkout without placing a real order. -->
+        <div class="modal fade" id="checkout-modal" tabindex="-1" aria-labelledby="checkout-title" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 class="modal-title fs-4" id="checkout-title">Demo checkout</h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>This is a student demo checkout. No real order is placed.</p>
+                        <p class="form-status" id="checkout-confirmation" aria-live="polite"></p>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-outline-forest" type="button" data-bs-dismiss="modal">Keep shopping</button>
+                        <button class="btn btn-amber" type="button" data-action="place-order">Place Demo Order</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toasts confirm actions such as adding an item to the cart. -->
+        <div class="toast-stack" aria-live="polite" aria-atomic="true">
+            <div class="site-toast" id="cart-toast" role="status" hidden>
+                <span id="toast-message">Added to cart</span>
+                <button class="btn btn-amber btn-sm" type="button" data-action="toast-cart">View Cart</button>
+            </div>
+        </div>
+
+        <!-- Bootstrap provides the dropdown, collapse, and modal behavior. -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- This shared script powers the page-specific features. -->
+        <script src="script.js"></script>
+    </body>
+</html>
